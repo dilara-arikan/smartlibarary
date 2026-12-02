@@ -1,0 +1,6 @@
+# Install GPU PyTorch first (NVIDIA driver with CUDA 13.x):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+ultralytics>=8.4
+opencv-python
+numpy
+git+https://github.com/ultralytics/CLIP.git
