@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masa Sınırları Editörü — KütüphaneGöz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding: 16px 20px 24px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 14px; padding: 12px 16px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 16px; font-weight: 700; }
+    .brand p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { font-size: 13.5px; font-weight: 600; }
+    .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; }
+    .toggle input { accent-color: var(--accent); }
+    .ed-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start; }
+    .ed-canvas-box { position: relative; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; user-select: none; border: 1px solid var(--border); }
+    .ed-canvas-box video, .ed-canvas-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ed-canvas-box canvas { cursor: default; }
+    .ed-canvas-box.drawing canvas { cursor: crosshair; }
+
+    .ed-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .ed-btn {
+      border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+      padding: 7px 12px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .ed-btn:hover { background: var(--surface-3); }
+    .ed-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
+    .ed-btn.primary { background: var(--bos); border-color: var(--bos); color: #052e16; font-weight: 700; }
+    .ed-btn.primary:hover { filter: brightness(1.08); }
+    .ed-btn.danger { border-color: rgba(244, 63, 94, .45); color: #fda4af; }
+    .ed-btn.danger:hover { background: rgba(244, 63, 94, .16); }
+    .ed-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .ed-frame-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .ed-frame-bar input[type=range] { flex: 1; min-width: 140px; accent-color: var(--accent); cursor: pointer; }
+    .ed-jump {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+      padding: 4px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    }
+    .ed-jump:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .ed-tips {
+      margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: var(--surface-2);
+      border: 1px solid var(--border); font-size: 12px; color: var(--text-2); line-height: 1.55;
+    }
+    .ed-tips b { color: var(--text); }
+
+    .ed-list { display: flex; flex-direction: column; gap: 7px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
+    .ed-item {
+      background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; cursor: pointer; transition: border-color .15s;
+    }
+    .ed-item.selected { border-color: #fff; background: var(--surface-3); }
+    .ed-item-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .ed-swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+    .ed-item input[type=text] {
+      flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 6px; padding: 4px 7px; font-size: 12.5px; font-weight: 600;
+    }
+    .ed-item-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+    .ed-item-row label { display: flex; align-items: center; gap: 4px; }
+    .ed-item-row input[type=number] {
+      width: 46px; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 6px; padding: 3px 5px; font-size: 12px; text-align: center;
+    }
+    .ed-del {
+      margin-left: auto; border: 0; background: transparent; color: #f87171;
+      font-size: 13px; padding: 2px 6px; border-radius: 6px;
+    }
+    .ed-del:hover { background: rgba(244, 63, 94, .18); }
+
+    .ed-status {
+      font-size: 12.5px; padding: 9px 12px; border-radius: 9px; display: none; margin-bottom: 12px;
+    }
+    .ed-status.ok { display: block; background: rgba(16, 185, 129, .14); border: 1px solid var(--bos); color: #6ee7b7; }
+    .ed-status.err { display: block; background: rgba(244, 63, 94, .14); border: 1px solid var(--dolu); color: #fda4af; }
+    .ed-status.info { display: block; background: var(--accent-soft); border: 1px solid var(--accent); color: #fecdd3; }
+
+    @media (max-width: 1020px) { .ed-wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">✏️</div>
+      <div>
+        <h1>Masa Sınırları Editörü</h1>
+        <p>Poligonları köşelerinden sürükleyin veya sıfırdan çizin · Kaydettiğinizde analiz otomatik güncellenir</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ed-btn" href="index.html">← Panele Dön</a>
+      <button id="btnSave" class="ed-btn primary">💾 Kaydet ve Analizi Güncelle</button>
+    </div>
+  </header>
+
+  <div id="status" class="ed-status"></div>
+
+  <div class="ed-wrap">
+    <section class="card">
+      <div class="ed-toolbar">
+        <button id="btnModeEdit" class="ed-btn active">🖱️ Düzenle / Sürükle</button>
+        <button id="btnModeDraw" class="ed-btn">➕ Yeni Masa Çiz</button>
+        <button id="btnFinishPoly" class="ed-btn primary" style="display:none">✓ Poligonu Kapat (Enter)</button>
+        <button id="btnCancelPoly" class="ed-btn danger" style="display:none">✕ İptal (Esc)</button>
+        <label class="toggle" style="margin-left:auto" title="YOLO'nun tespit ettiği insan (mor) ve eşya (camgöbeği) referans noktalarını gösterir">
+          <input type="checkbox" id="toggleYoloDots" checked> YOLO tespit noktaları
+        </label>
+      </div>
+
+      <div class="ed-canvas-box" id="canvasBox">
+        <video id="video" src="video/demo.mp4" muted playsinline preload="auto"></video>
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <div class="ed-frame-bar">
+        <span class="muted">Referans kare:</span>
+        <input type="range" id="frameSeek" min="0" max="760" step="1" value="680">
+        <span class="time-label" id="frameTime">11:20</span>
+        <button class="ed-jump" data-t="0">00:00 Boş</button>
+        <button class="ed-jump" data-t="120">02:00 Oturan</button>
+        <button class="ed-jump" data-t="570">09:30 İki kişi</button>
+        <button class="ed-jump" data-t="680">11:20 Şişe+2 kişi</button>
+      </div>
+
+      <div class="ed-tips">
+        <b>Düzenle modu:</b> Bir masaya tıklayıp seçin → <b>köşe noktalarını sürükleyin</b> veya masanın içinden tutup taşıyın. Kenara <b>çift tıklayarak</b> yeni köşe ekleyin, köşeye <b>sağ tıklayarak</b> köşe silin.<br>
+        <b>Yeni Masa Çiz:</b> Köşelere sırayla tıklayın (4+ nokta). İlk yeşil noktaya tıklayınca veya <b>Enter</b>'a basınca masa kapanır. <b>Sağ tık / Ctrl+Z</b> son noktayı geri alır.<br>
+        <b>İpucu:</b> Mor noktalar YOLO'nun insanı eşleştirdiği noktayı (oturma yeri), camgöbeği noktalar eşya merkezlerini gösterir — çizeceğiniz poligon bu noktaları içine almalı!
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="card-head">
+        <h2>📋 Masalar (<span id="deskCount">0</span>)</h2>
+        <button id="btnClearAll" class="ed-btn danger" style="padding:5px 9px;font-size:12px">Tümünü Sil</button>
+      </div>
+      <div class="ed-list" id="deskList"></div>
+    </aside>
+  </div>
+
+  <script src="data/timeline.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

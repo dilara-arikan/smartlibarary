@@ -1,0 +1,5 @@
+Bu klasöre aşağıdaki adlarla görsel koyduğunuzda site otomatik olarak algılar (.jpg, .png veya .webp desteklenir):
+
+1. bg-vice.jpg       -> Tüm sayfanın arka plan duvar kağıdı (1920x1080 yatay, GTA VI / Vice City gece veya gün batımı manzarası)
+2. banner-vice.jpg   -> "Öğrenci Ekranı" üst şerit arka planı (geniş yatay, palmiye / Miami gün batımı silüeti)
+3. logo.png          -> Sol üst köşe logosu (kare, tercihen şeffaf PNG, 256x256 veya 512x512)
