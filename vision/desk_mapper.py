@@ -20,11 +20,16 @@ class DeskMapper:
 
     def __init__(self, desks: list[dict]):
         self.desks = []
-        for d in desks:
+        for idx, d in enumerate(desks, start=1):
+            fallback = d.get("polygon")
+            table = d.get("table_polygon") or fallback
+            seat = d.get("seating_polygon") or fallback or table
+            if not table or not seat:
+                continue
             self.desks.append({
-                "desk_id": d["desk_id"],
-                "table": np.array(d["table_polygon"], dtype=np.int32),
-                "seat": np.array(d["seating_polygon"], dtype=np.int32),
+                "desk_id": d.get("desk_id", d.get("id", idx)),
+                "table": np.array(table, dtype=np.int32),
+                "seat": np.array(seat, dtype=np.int32),
             })
 
     @classmethod

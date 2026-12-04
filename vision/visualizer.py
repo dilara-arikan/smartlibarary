@@ -62,7 +62,8 @@ def draw_detections(
             st = state_by_id.get(did, {})
             status = "OCC" if st.get("person_detected") else ("RES" if st.get("detected_items") else "EMPTY")
             cx, cy = desk["table"].mean(axis=0).astype(int)
-            tag = f"D{did}:{status}"
+            name = str(did) if isinstance(did, str) else f"D{did}"
+            tag = f"{name}:{status}"
             cv2.putText(out, tag, (int(cx) - 24, int(cy) + 5),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 3)
             cv2.putText(out, tag, (int(cx) - 24, int(cy) + 5),
