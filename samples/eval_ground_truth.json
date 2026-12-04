@@ -1,0 +1,97 @@
+{
+  "description": "Visually verified ground-truth objects across 10 diverse 1080p frames from library_video.mp4 (empty/reserved desks, 1 person, 2 people, standing, unattended jacket/bottle/laptop/bag/backpack/keyboard).",
+  "image_width": 1920,
+  "image_height": 1080,
+  "frames": {
+    "frame_0000.jpg": [
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 325, 1070, 420]},
+      {"category": "item", "label": "bag", "bbox": [865, 395, 965, 470]},
+      {"category": "item", "label": "laptop", "bbox": [585, 225, 700, 275]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0065.jpg": [
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 325, 1070, 420]},
+      {"category": "item", "label": "bag", "bbox": [865, 395, 965, 470]},
+      {"category": "item", "label": "laptop", "bbox": [585, 225, 700, 275]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0075.jpg": [
+      {"category": "person", "label": "person", "bbox": [940, 285, 1175, 540]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 325, 1010, 415]},
+      {"category": "item", "label": "bag", "bbox": [865, 395, 965, 470]},
+      {"category": "item", "label": "laptop", "bbox": [585, 225, 700, 275]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0127.jpg": [
+      {"category": "person", "label": "person", "bbox": [940, 295, 1145, 550]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 330, 1020, 410]},
+      {"category": "item", "label": "bag", "bbox": [865, 395, 965, 470]},
+      {"category": "item", "label": "laptop", "bbox": [585, 225, 700, 275]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0250.jpg": [
+      {"category": "person", "label": "person", "bbox": [935, 290, 1135, 545]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 330, 1020, 410]},
+      {"category": "item", "label": "bag", "bbox": [865, 395, 965, 470]},
+      {"category": "item", "label": "laptop", "bbox": [585, 225, 700, 275]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0500.jpg": [
+      {"category": "person", "label": "person", "bbox": [900, 220, 1150, 565]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "backpack", "bbox": [675, 335, 800, 485]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [585, 225, 700, 275]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0580.jpg": [
+      {"category": "person", "label": "person", "bbox": [585, 145, 775, 315]},
+      {"category": "person", "label": "person", "bbox": [1185, 130, 1495, 535]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "backpack", "bbox": [675, 335, 800, 485]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 325, 1070, 420]},
+      {"category": "item", "label": "laptop", "bbox": [580, 180, 660, 255]}
+    ],
+    "frame_0650.jpg": [
+      {"category": "person", "label": "person", "bbox": [585, 145, 775, 315]},
+      {"category": "person", "label": "person", "bbox": [975, 275, 1235, 540]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "laptop", "bbox": [935, 325, 1045, 435]},
+      {"category": "item", "label": "laptop", "bbox": [580, 180, 660, 255]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0700.jpg": [
+      {"category": "person", "label": "person", "bbox": [580, 145, 750, 340]},
+      {"category": "person", "label": "person", "bbox": [910, 295, 1110, 540]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "bag", "bbox": [1080, 325, 1215, 420]},
+      {"category": "item", "label": "laptop", "bbox": [930, 325, 1000, 405]},
+      {"category": "item", "label": "laptop", "bbox": [580, 180, 655, 260]},
+      {"category": "item", "label": "bottle", "bbox": [675, 400, 715, 490]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ],
+    "frame_0730.jpg": [
+      {"category": "person", "label": "person", "bbox": [595, 145, 770, 320]},
+      {"category": "item", "label": "backpack", "bbox": [1400, 195, 1545, 335]},
+      {"category": "item", "label": "jacket", "bbox": [1165, 355, 1375, 555]},
+      {"category": "item", "label": "bag", "bbox": [1080, 325, 1215, 420]},
+      {"category": "item", "label": "laptop", "bbox": [935, 325, 1070, 420]},
+      {"category": "item", "label": "laptop", "bbox": [580, 180, 655, 255]},
+      {"category": "item", "label": "bottle", "bbox": [675, 400, 715, 490]},
+      {"category": "item", "label": "keyboard", "bbox": [1285, 335, 1415, 385]}
+    ]
+  }
+}
